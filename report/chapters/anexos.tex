@@ -557,7 +557,7 @@ recon/wayback.json:
 \phantomsection
 \addcontentsline{toc}{chapter}{Anexo H --- theHarvester e fontes passivas}
 
-Resultados das consultas passivas. Ficheiros sem dados sao apresentados
+Resultados das consultas passivas. Ficheiros sem dados são apresentados
 vazios. Caminhos locais redigidos.
 
 harvester\_ddg.json:
@@ -675,12 +675,12 @@ incorporados por limite de tamanho. As notas de origem estão em
 \begin{lstlisting}
 Relat_rio_Anual_de_Avalia__o_de_2010_e_actualiza__o_do_plano_para_2011.pdf (Wayback 20160210-20181112) — 291757 bytes
 grandes_opcoes_do_plano_e_orcamento_2025_2029.pdf (sines.pt id 12287) — 14393415 bytes
-grandes_opcoes_do_plano_e_orcamento_2026_2030.pdf (sines.pt id 12924) — TODO(grupo): preencher com o tamanho real
-despacho_20251110___redistribuicao_de_pelouros.pdf (Wayback 6613 / sines.pt 6614) — TODO(grupo): preencher com o tamanho real
-aviso_019_2009.pdf (Wayback 20241126034705) — TODO(grupo): preencher com o tamanho real
-carta_desportiva_do_municipio_de_sines.pdf (sines.pt ID 6585) — TODO(grupo): preencher com o tamanho real
-boletim_sineense_53.pdf (sines.pt ID 3511) — TODO(grupo): preencher com o tamanho real
-councillor_helder_guerreiro.pdf (Wayback 20210316043152) — TODO(grupo): preencher com o tamanho real
+grandes_opcoes_do_plano_e_orcamento_2026_2030.pdf (sines.pt id 12924)
+despacho_20251110___redistribuicao_de_pelouros.pdf (Wayback 6613 / sines.pt 6614) — 193479 bytes
+aviso_019_2009.pdf (Wayback 20241126034705) — 41372 bytes
+carta_desportiva_do_municipio_de_sines.pdf (sines.pt ID 6585)
+boletim_sineense_53.pdf (sines.pt ID 3511)
+councillor_helder_guerreiro.pdf (Wayback 20210316043152) — 222802 bytes
 \end{lstlisting}
 
 Manifest com hashes SHA-256 em \texttt{recon/manifest.txt}.
@@ -817,37 +817,37 @@ Figura~\ref{fig:ev02} mostra a pesquisa \texttt{hostname:sines.pt}, com cinco re
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{02_shodan_search_hostname_sines.png}
-\caption{Pesquisa Shodan por hostname:sines.pt: cinco resultados nas portas 443/8443, incluindo IIS em 213.228.152.7 e resposta 404 em 213.228.152.6 Captura de 11/12/2026.}
+\caption{Pesquisa Shodan por hostname:sines.pt: cinco resultados nas portas 443/8443, incluindo IIS em 213.228.152.7 e resposta 404 em 213.228.152.6. Captura de 11/12/2026.}
 \label{fig:ev02}
 \end{figure}
 
 
-Figura~\ref{fig:ev03} mostra a pesquisa por \texttt{ssl.cert.subject.cn:``*.sines.pt''}, com 213.228.152.4 (Apache/Win32, mod\_wsgi) e 213.228.152.5.
+Figura~\ref{fig:ev03} mostra a pesquisa por \texttt{ssl.cert.subject.cn:\textquotedbl*.sines.pt\textquotedbl}, com 213.228.152.4 (Apache/Win32, mod\_wsgi) e 213.228.152.5.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{03_shodan_search_wildcard_cert_cn.png}
-\caption{Pesquisa por ssl.cert.subject.cn:``*.sines.pt'': 213.228.152.4 (Apache/Win32, mod\_wsgi) e 213.228.152.5 Captura de 11/12/2026.}
+\caption{Pesquisa por ssl.cert.subject.cn:``*.sines.pt'': 213.228.152.4 (Apache/Win32, mod\_wsgi) e 213.228.152.5. Captura de 11/12/2026.}
 \label{fig:ev03}
 \end{figure}
 
 
-Figura~\ref{fig:ev04} mostra a pesquisa por \texttt{ssl:``*.sines.pt''}, com os hosts da NOWO e o Check Point em 213.228.191.205.
+Figura~\ref{fig:ev04} mostra a pesquisa por \texttt{ssl:\textquotedbl*.sines.pt\textquotedbl}, com os hosts da NOWO e o Check Point em 213.228.191.205.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{04_shodan_search_ssl_wildcard.png}
-\caption{Pesquisa por ssl:``*.sines.pt'': hosts da NOWO com o wildcard GlobalSign e o Check Point em 213.228.191.205 Captura de 11/12/2026.}
+\caption{Pesquisa por ssl:``*.sines.pt'': hosts da NOWO com o wildcard Sectigo e o Check Point em 213.228.191.205. Captura de 11/12/2026.}
 \label{fig:ev04}
 \end{figure}
 
 
-Figura~\ref{fig:ev05} mostra a pesquisa por \texttt{ssl:``mun-sines.pt''}, com um único resultado: o Check Point 213.228.191.205.
+Figura~\ref{fig:ev05} mostra a pesquisa por \texttt{ssl:\textquotedbl mun-sines.pt\textquotedbl}, com um único resultado: o Check Point 213.228.191.205.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{05_shodan_search_ssl_mun_sines.png}
-\caption{Pesquisa por ssl:``mun-sines.pt'': resultado único, o Check Point 213.228.191.205 Captura de 11/12/2026.}
+\caption{Pesquisa por ssl:``mun-sines.pt'': resultado único, o Check Point 213.228.191.205. Captura de 11/12/2026.}
 \label{fig:ev05}
 \end{figure}
 
@@ -857,7 +857,7 @@ Figura~\ref{fig:ev07} mostra a pesquisa \texttt{hostname:sines.pt port:8443}, co
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{07_shodan_search_port8443.png}
-\caption{Pesquisa hostname:sines.pt port:8443: Jetty 9.4.52 em 213.228.152.4 com resposta 404 Captura de 11/12/2026.}
+\caption{Pesquisa hostname:sines.pt port:8443: Jetty 9.4.52 em 213.228.152.4 com resposta 404. Captura de 11/12/2026.}
 \label{fig:ev07}
 \end{figure}
 
@@ -867,7 +867,7 @@ Figura~\ref{fig:ev08} mostra o host 195.23.140.168 (NOS, Braga, AS1897), partilh
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{08_shodan_host_195.23.140.168.png}
-\caption{Host Shodan 195.23.140.168 (NOS, Braga, AS1897), partilhado com educacao.cm-pontedelima.pt, portas 80/443 Captura de 11/12/2026.}
+\caption{Host Shodan 195.23.140.168 (NOS, Braga, AS1897), partilhado com educacao.cm-pontedelima.pt, portas 80/443. Captura de 11/12/2026.}
 \label{fig:ev08}
 \end{figure}
 
@@ -882,7 +882,7 @@ Figura~\ref{fig:ev09} mostra 195.23.140.168 (nginx, Rails, Ruby e jQuery, portas
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{09_internetdb_195.23.140.168.png}
-\caption{InternetDB de 195.23.140.168: nginx, Rails, Ruby e jQuery, portas 80/443, hostnames novis.pt, www.sines.pt e wiremaze.com, sem vulns Captura de 11/12/2026.}
+\caption{InternetDB de 195.23.140.168: nginx, Rails, Ruby e jQuery, portas 80/443, hostnames novis.pt, www.sines.pt e wiremaze.com, sem vulns. Captura de 11/12/2026.}
 \label{fig:ev09}
 \end{figure}
 
@@ -892,7 +892,7 @@ Figura~\ref{fig:ev10} mostra 213.228.152.6 (Windows, porta 443, sem vulns).
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{10_internetdb_213.228.152.6.png}
-\caption{InternetDB de 213.228.152.6: Windows, porta 443, sem vulns Captura de 11/12/2026.}
+\caption{InternetDB de 213.228.152.6: Windows, porta 443, sem vulns. Captura de 11/12/2026.}
 \label{fig:ev10}
 \end{figure}
 
@@ -902,7 +902,7 @@ Figura~\ref{fig:ev12} mostra 193.126.238.122 (portas 80/179/443, sem vulns).
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{12_internetdb_193.126.238.122.png}
-\caption{InternetDB de 193.126.238.122: portas 80/179/443, sem vulns Captura de 11/12/2026.}
+\caption{InternetDB de 193.126.238.122: portas 80/179/443, sem vulns. Captura de 11/12/2026.}
 \label{fig:ev12}
 \end{figure}
 
@@ -912,7 +912,7 @@ Figura~\ref{fig:ev13} mostra 62.28.222.60, sem informação disponível.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{13_internetdb_62.28.222.60.png}
-\caption{InternetDB de 62.28.222.60: sem informação disponível Captura de 11/12/2026.}
+\caption{InternetDB de 62.28.222.60: sem informação disponível. Captura de 11/12/2026.}
 \label{fig:ev13}
 \end{figure}
 
@@ -922,7 +922,7 @@ Figura~\ref{fig:ev14} mostra 193.227.239.57 (Apache 2.4.6, OpenSSL 1.0.2k e Cent
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{14_internetdb_193.227.239.57.png}
-\caption{InternetDB de 193.227.239.57: Apache 2.4.6, OpenSSL 1.0.2k e CentOS, hostnames diarias.com e menudodia.pt, etiquetas CVE por versão Captura de 11/12/2026.}
+\caption{InternetDB de 193.227.239.57: Apache 2.4.6, OpenSSL 1.0.2k e CentOS, hostnames diarias.com e menudodia.pt, etiquetas CVE por versão. Captura de 11/12/2026.}
 \label{fig:ev14}
 \end{figure}
 
@@ -937,7 +937,7 @@ Figura~\ref{fig:ev20} mostra o \texttt{dig} de \texttt{sines.pt} (A, NS, MX, TXT
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{20_terminal_dns.png}
-\caption{dig de sines.pt (A, NS, MX, TXT) e A dos subdomínios: A 195.23.140.168, MX sem resposta, TXT só com token GlobalSign Captura de 11/12/2026.}
+\caption{dig de sines.pt (A, NS, MX, TXT) e A dos subdomínios: A 195.23.140.168, MX sem resposta, TXT só com token GlobalSign. Captura de 11/12/2026.}
 \label{fig:ev20}
 \end{figure}
 
@@ -947,7 +947,7 @@ Figura~\ref{fig:ev21} mostra o \texttt{dig @dns3.cloudns.net}, com servicosonlin
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{21_terminal_dns_auth.png}
-\caption{dig @dns3.cloudns.net: servicosonline.sines.pt a 213.228.152.6 e sig.sines.pt a 213.228.152.4, mais os NS ClouDNS Captura de 11/12/2026.}
+\caption{dig @dns3.cloudns.net: servicosonline.sines.pt a 213.228.152.6 e sig.sines.pt a 213.228.152.4, mais os NS ClouDNS. Captura de 11/12/2026.}
 \label{fig:ev21}
 \end{figure}
 
@@ -957,7 +957,7 @@ Figura~\ref{fig:ev22} mostra o MX de \texttt{mun-sines.pt} (Microsoft EOP), o A 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{22_terminal_mx_ptr.png}
-\caption{MX de mun-sines.pt (Microsoft EOP), A do host MX e PTR de 195.23.140.168 Captura de 11/12/2026.}
+\caption{MX de mun-sines.pt (Microsoft EOP), A do host MX e PTR de 195.23.140.168. Captura de 11/12/2026.}
 \label{fig:ev22}
 \end{figure}
 
@@ -967,7 +967,7 @@ Figura~\ref{fig:ev23} mostra o RDAP RIPE de 213.228.191.205 e 213.228.152.4 (NOW
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{23_terminal_rdap.png}
-\caption{RDAP RIPE de 213.228.191.205 e 213.228.152.4: NOWO, AS13156-MNT Captura de 11/12/2026.}
+\caption{RDAP RIPE de 213.228.191.205 e 213.228.152.4: NOWO, AS13156-MNT. Captura de 11/12/2026.}
 \label{fig:ev23}
 \end{figure}
 
@@ -977,7 +977,7 @@ Figura~\ref{fig:ev24} mostra a saída de \texttt{curl} à InternetDB para as sei
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{24_terminal_internetdb.png}
-\caption{Saída de curl à InternetDB para as seis IPs (parte visível no momento da captura) Captura de 11/12/2026.}
+\caption{Saída de curl à InternetDB para as seis IPs (parte visível no momento da captura). Captura de 11/12/2026.}
 \label{fig:ev24}
 \end{figure}
 
@@ -987,7 +987,7 @@ Figura~\ref{fig:ev25} mostra o RDAP RIPE de 195.23.140.168 (bloco 195.23.140.0/2
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{25_terminal_rdap_ip.png}
-\caption{RDAP RIPE de 195.23.140.168: bloco 195.23.140.0/24 da NOS, AS2860-MNT Captura de 11/12/2026.}
+\caption{RDAP RIPE de 195.23.140.168: bloco 195.23.140.0/24 da NOS, AS2860-MNT. Captura de 11/12/2026.}
 \label{fig:ev25}
 \end{figure}
 
@@ -1002,7 +1002,7 @@ Figura~\ref{fig:ev31} mostra a pesquisa GitHub por \texttt{sines.pt}: 0 reposit�
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{31_github_search_sines.png}
-\caption{Pesquisa GitHub sines.pt: 0 repositórios, 325 resultados de código (com login), não confirmados como fuga municipal Captura de 11/12/2026.}
+\caption{Pesquisa GitHub sines.pt: 0 repositórios, 325 resultados de código (com login), não confirmados como fuga municipal. Captura de 11/12/2026.}
 \label{fig:ev31}
 \end{figure}
 
@@ -1012,7 +1012,7 @@ Figura~\ref{fig:ev32} mostra a API CDX da Wayback para \texttt{sines.pt}: captur
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{32_wayback_cdx_sines.png}
-\caption{API CDX da Wayback para sines.pt: capturas de 2007-2008, quase todas com redirect 302 Captura de 11/12/2026.}
+\caption{API CDX da Wayback para sines.pt: capturas de 2007-2008, quase todas com redirect 302. Captura de 11/12/2026.}
 \label{fig:ev32}
 \end{figure}
 
@@ -1022,7 +1022,7 @@ Figura~\ref{fig:ev33} mostra o RDAP web (RIPE) de 213.228.191.205: bloco 213.228
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{33_rdap_web_213.228.191.205.png}
-\caption{RDAP web (RIPE) de 213.228.191.205: bloco 213.228.191.0/24, NOWO, abuse em netvisao.pt Captura de 11/12/2026.}
+\caption{RDAP web (RIPE) de 213.228.191.205: bloco 213.228.191.0/24, NOWO, abuse em netvisao.pt. Captura de 11/12/2026.}
 \label{fig:ev33}
 \end{figure}
 
@@ -1032,7 +1032,7 @@ Figura~\ref{fig:ev34} mostra a página inicial do Município de Sines (\texttt{w
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{34_sines_pt_home.png}
-\caption{Página inicial do Município de Sines (www.sines.pt), banner ``Natal na Aldeia'' de Porto Covo Captura de 11/12/2026.}
+\caption{Página inicial do Município de Sines (www.sines.pt), banner ``Natal na Aldeia'' de Porto Covo. Captura de 11/12/2026.}
 \label{fig:ev34}
 \end{figure}
 
@@ -1047,7 +1047,7 @@ Figura~\ref{fig:ev35} mostra Largo Ramos da Costa, 21, envolvente dos Paços do 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{35_sv_pacos_concelho.png}
-\caption{Largo Ramos da Costa, 21 (envolvente dos Paços do Concelho), Street View de abril de 2026 Captura de 11/12/2026.}
+\caption{Largo Ramos da Costa, 21 (envolvente dos Paços do Concelho), Street View de abril de 2026. Captura de 11/12/2026.}
 \label{fig:ev35}
 \end{figure}
 
@@ -1057,7 +1057,7 @@ Figura~\ref{fig:ev36} mostra a Baía de Porto Covo, foto de utilizador de maio d
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{36_sv_porto_covo.png}
-\caption{Baía de Porto Covo, foto de utilizador (maio de 2018), não captura oficial da Google Captura de 11/12/2026.}
+\caption{Baía de Porto Covo, foto de utilizador (maio de 2018), não captura oficial da Google. Captura de 11/12/2026.}
 \label{fig:ev36}
 \end{figure}
 
@@ -1067,7 +1067,7 @@ Figura~\ref{fig:ev37} mostra a Travessa de São Marcos, 7, de abril de 2026.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{37_sv_sao_marcos.png}
-\caption{Travessa de São Marcos, 7, Street View de abril de 2026 Captura de 11/12/2026.}
+\caption{Travessa de São Marcos, 7, Street View de abril de 2026. Captura de 11/12/2026.}
 \label{fig:ev37}
 \end{figure}
 
@@ -1077,7 +1077,7 @@ Figura~\ref{fig:ev38} mostra a ZIL 2, R. B n.º 132, de abril de 2026.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{38_sv_zil2.png}
-\caption{ZIL 2, R. B n.º 132, Street View de abril de 2026 Captura de 11/12/2026.}
+\caption{ZIL 2, R. B n.º 132, Street View de abril de 2026. Captura de 11/12/2026.}
 \label{fig:ev38}
 \end{figure}
 
