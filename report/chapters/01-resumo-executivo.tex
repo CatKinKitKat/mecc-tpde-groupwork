@@ -2,7 +2,7 @@ Este relatório documenta a fase de recolha de informação
 (\emph{Intelligence Gathering}) da metodologia PTES aplicada à Câmara
 Municipal de Sines. A metodologia distinguiu três classes de
 interação com artefactos: \textbf{passiva} (Wayback Machine, RIPE/WHOIS,
-Certificate Transparency, índices Shodan/Censys), \textbf{semi-passiva}
+Certificate Transparency, índices Shodan), \textbf{semi-passiva}
 (consultas DNS ao resolver público do grupo, descarga de documentos
 públicos em sines.pt) e \textbf{direta} (consultas DNS dirigidas a
 \texttt{185.136.96.88}, identificado como \texttt{dns3.cloudns.net} via
@@ -11,7 +11,17 @@ tráfego direto no projeto; apenas a componente semi-passiva e direta
 geraram tráfego. \texttt{sines.pt} é o domínio institucional indicado
 pelas fontes consultadas e \texttt{mun-sines.pt} aparece em endereços
 públicos e num snapshot DNS de correio; a evidência específica para
-descartar \texttt{cm-sines.pt} não foi preservada.
+descartar \texttt{cm-sines.pt} não foi preservada; a nova verificação de
+14/12/2026 resolve \texttt{cm-sines.pt} para 195.23.140.168, mas a
+atribuição do conteúdo ao município continua por confirmar.
+
+Interações diretas, limitadas a operações de leitura, foram consultas DNS
+ao nameserver autoritativo 185.136.96.88 (incluindo uma consulta ANY para
+sines.pt) e a dns3.cloudns.net em 11/12/2026, a descarga de PDFs de
+sines.pt (ids 12287, 12924, 6585 e 3511), o acesso a páginas de sines.pt
+e a um documento do ANOGOV, as capturas de ecrã de 11/12/2026 e o
+nslookup de 14/12/2026 (20 nomes, 10 resolvidos e 9 NXDOMAIN). Não foram
+executados scans nem exploração.
 
 A autarquia apresenta uma presença digital consolidada, assente no
 portal institucional \autocite{sines_pt}, numa página municipal
@@ -54,18 +64,16 @@ executados \\
 Evidência preservada & snapshots DNS, 17 nomes no output
 \texttt{subfinder}, despacho de pelouros arquivado, notícia municipal do
 orçamento 2026 \\
-Limites principais & DNS é histórico/directo; TRINTA é agregador
-secundário; ownership de serviços e estatísticas primárias não
-estabelecidos \\
-Leads técnicos & Shodan associa Apache 2.4.46 a duas etiquetas CVE;
-atribuição/configuração não confirmadas \\
-Não verificado & ExifTool (6 PDFs), Mapa de Pessoal 2026, soma de
-fornecedores TI, ocupação atual de instalações \\
+Limites principais & DNS é histórico ou direto conforme a classe de interação;
+TRINTA é agregador secundário; titularidade de serviços e estatísticas
+primárias não estabelecidos \\
+Leads técnicos & Shodan associa Apache 2.4.46 a 206 etiquetas automáticas inferidas por versão;
+escolheram-se 2 para laboratório; atribuição/configuração não confirmadas \\
+Não verificado & ExifTool (6 PDFs) e ocupação atual de instalações \\
 \end{longtable}
 
 Do ponto de vista de risco, este trabalho não observou falhas técnicas
-nem incidentes. O mapa de pessoal citado não foi obtido nesta auditoria;
-o despacho de pelouros e documentos de planeamento são evidência
+nem incidentes. O despacho de pelouros e documentos de planeamento são evidência
 histórica, e os endereços públicos \texttt{@mun-sines.pt} não bastam
 para validar um padrão de correio dos colaboradores. \emph{Phishing} e
 fraude são cenários hipotéticos, não resultados observados.

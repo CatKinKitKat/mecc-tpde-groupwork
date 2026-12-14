@@ -32,17 +32,23 @@ Evidência
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Rever publicação de nomes/contactos & documentação nominal; claim de
-mapa de pessoal não verificado & \autocite{despacho_pelouros_2025} \\
-Uniformizar DNS & alinhamento entre registos e nameservers & Anexos
-B/C/J \\
+Rever publicação de nomes/contactos & documentação nominal &
+\autocite{despacho_pelouros_2025} \\
+SPF/DMARC/DKIM e MFA & correio e tenant M365 & Anexo J \\
+Retirar IP interno do SAN da VPN & certificado VPN &
+\autocite{shodan_cms_vpn_lead} \\
+Rever banners do portal SIG & serviços online &
+\autocite{servicos_online_page} \\
+Automação de certificados & validade máxima de 100 dias a partir de
+15/03/2027 & \autocite{crtsh} \\
+Monitorizar renovação de \texttt{sines.pt} & expiração 03/03/2027 &
+\autocite{dns_extra} \\
 Monitorizar certificados e subdomínios & zona \texttt{sines.pt} &
 \autocite{crtsh} \\
 Definir política para páginas antigas & arquivo histórico e conteúdos
 obsoletos & \autocite{wayback} \\
 Rever publicações de estrutura/pelouros & reduzir contexto público para
-engenharia social; mapa de pessoal não verificado &
-\autocite{despacho_pelouros_2025} \\
+engenharia social & \autocite{despacho_pelouros_2025} \\
 \end{longtable}
 
 \section{Mecanismos de Deteção}\label{mecanismos-de-deteuxe7uxe3o}
@@ -59,25 +65,26 @@ autorizadas na infraestrutura pública, recomenda-se implementar:
   Monitorização periódica de domínios semelhantes (\emph{typosquatting})
   face a \texttt{sines.pt} e \texttt{mun-sines.pt}.
 \item
-  Se o portal de serviços continuar ativo, registar e correlacionar
-  tentativas de acesso anómalas; atividade atual não verificada
+  O portal de serviços resolve DNS e o InternetDB mostra a porta 443
+  aberta; a atividade de acesso não foi verificada
   \autocite{servicos_online_page}.
 \end{itemize}
 
 \section{Considerações Finais}\label{considerauxe7uxf5es-finais}
 
-A auditoria distinguiu registos públicos, capturas históricas, outputs
-DNS diretos e leads de índices terceiros. Não foram executados scans nem
-testes de exploração, mas as consultas DNS guardadas impedem afirmar que
-não houve qualquer tráfego direto. Claims não verificados (ExifTool,
-Mapa de Pessoal 2026, ocupação atual de instalações e fornecedores TI)
+O trabalho distinguiu registos públicos, capturas históricas, outputs
+DNS diretos e leads de índices terceiros. Recolha passiva e semi-passiva;
+as únicas interações diretas foram consultas DNS ao nameserver autoritativo
+(ClouDNS) e o acesso à página pública www.sines.pt, sem scans nem exploração.
+Claims não verificados (ExifTool e ocupação atual de instalações)
 permanecem como limitações documentadas.
 
 \subsection{Âmbito, Ética e Divulgação Responsável}\label{auxe2mbito-uxe9tica-e-divulgauxe7uxe3o-responsauxe1vel}
 
-O trabalho foi executado exclusivamente em modo passivo e semi-passivo,
-sem autorização da Câmara Municipal de Sines. Não houve interação com
-serviços autenticados, nem tentativas de exploração. Leads sensíveis
+O trabalho foi executado em modo passivo e semi-passivo, sem autorização
+da Câmara Municipal de Sines; as interações diretas estão descritas no
+Resumo Executivo e não se repetem aqui. Não houve interação com serviços
+autenticados, nem tentativas de exploração. Leads sensíveis
 foram identificados: resultados de índice GitHub (caminhos tipo lista de
 utilizadores), IP interno RFC1918 no SAN do certificado VPN, banners
 antigos em Shodan. Estes dados são tratados como leads, não como
@@ -87,5 +94,4 @@ Canal de divulgação responsável: CNCS (Centro Nacional de Cibersegurança)
 ou equipa de segurança da autarquia, caso exista. A distribuição deste
 relatório deve ser restrita aos intervenientes académicos; a minimização
 de dados pessoais (nomes de vereadores, contactos) foi aplicada onde
-possível. O despacho de afetação de pessoal e o mapa de pessoal não
-foram obtidos e não integram a base de achados.
+possível. 
