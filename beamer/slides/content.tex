@@ -2,6 +2,8 @@
 Executivo}\label{uxe2mbito-e-resumo-executivo}
 
 \begin{frame}[fragile]{Âmbito e Restrições (PTES)}
+\tiny
+\vspace*{-4mm}
 \protect\phantomsection\label{uxe2mbito-e-restriuxe7uxf5es-ptes}
 \begin{itemize}
 \tightlist
@@ -14,13 +16,14 @@ Executivo}\label{uxe2mbito-e-resumo-executivo}
 \item
   \textbf{Limite metodológico:} não foram executados scans nem
   exploração; artefactos incluem consultas DNS ao resolver público
-  (semi-passivo) e consultas dirigidas a \texttt{185.136.96.88}
-  (\texttt{dns3.cloudns.net}, direto). Três classes de interação:
+  (semi-passiva) e dirigidas a \texttt{185.136.96.88} (direta).
+  Três classes de interação:
   passiva (Wayback, RIPE, CT, Shodan), semi-passiva (DNS público,
   descarga docs), direta (\texttt{dig @185.136.96.88}).
 \item
-  \textbf{cm-sines.pt:} listado na DGAL e ANOGOV; não apenas hipótese
-  descartada. Faltam WHOIS, CT, Wayback.
+  \textbf{cm-sines.pt:} listado na DGAL e ANOGOV; \texttt{nslookup}
+  (14/12/2026) resolve para \texttt{195.23.140.168} (alojamento
+  partilhado).
 \end{itemize}
 \end{frame}
 
@@ -48,8 +51,7 @@ hipotético, não incidente ou falha confirmada \\\\
 Leads técnicos & Shodan associa Apache 2.4.46 a 206 etiquetas CVE
 (2 escolhidas para laboratório); atribuição/configuração não
 confirmadas \\\\
-Não verificado & ExifTool (6 PDFs), Mapa de Pessoal 2026, fornecedores
-TI, ocupação atual de instalações \\\\
+Não verificado & ExifTool (6 PDFs) e ocupação atual de instalações \\\\
 \bottomrule\noalign{}
 \end{longtable}
 }
@@ -58,35 +60,27 @@ TI, ocupação atual de instalações \\\\
 \section{2. Inteligência Passiva}\label{inteliguxeancia-passiva}
 
 \begin{frame}[fragile]{2.1 Organização e Presença Física}
+\scriptsize
 \protect\phantomsection\label{organizauxe7uxe3o-e-presenuxe7a-fuxedsica}
+\begin{columns}[T]
+\begin{column}{0.62\linewidth}
 \begin{itemize}
 \tightlist
-\item
-  \textbf{Sede/contactos publicados:} Largo Ramos da Costa, 21-A, 7520-159
-  Sines; telefone 269 630 600; \texttt{info@mun-sines.pt} em gov.pt e
-  \texttt{geral@mun-sines.pt} na captura municipal de 2026-11-07. A
-  captura DGAL indica coordenadas \texttt{37.9545722,-8.8641678}; a
-  coordenada diferente anteriormente indicada não foi reconciliada.
-\item
-  \textbf{NIPC:} \texttt{502\ 563\ 010} aparece como NIF do comprador na
-  agregação secundária TRINTA; confirmar em fonte primária antes de o
-  apresentar como dado de registo fiscal.
-\item
-  \textbf{Outras instalações:} 19 instalações com morada publicada
-  (Tabela no relatório): Paços do Concelho, Centro de Artes, Mercado,
-  Piscina, Pavilhão Multiusos, Edifício Técnico São Marcos, Pavilhão
-  Desportos, Museu, Parque Desportivo, Edifício DOMSU, 2 cemitérios,
-  2 postos de turismo, Mercado Porto Covo, Pavilhão Multiusos Porto
-  Covo, Espaço Sénior Porto Covo, Balcão Porto Covo. 4 Espaços Seniores
-  em Sines com moradas por confirmar.
-\item
-  \textbf{Segurança física:} não houve observação presencial nem
-  validação de câmaras, perímetros ou controlos. A referência a concurso
-  de 2024 é apenas um lead documental.
+\item \textbf{Sede/contactos publicados:} Largo Ramos da Costa, 21-A, 7520-159 Sines; telefone 269 630 600; \texttt{info@mun-sines.pt} em gov.pt e \texttt{geral@mun-sines.pt} na captura municipal de 2026-11-07. A captura DGAL indica coordenadas \texttt{37.9545722,-8.8641678}; a coordenada diferente anteriormente indicada não foi reconciliada.
+\item \textbf{NIPC:} \texttt{502\ 563\ 010} aparece como NIF do comprador na agregação secundária TRINTA; confirmar em fonte primária antes de o apresentar como dado de registo fiscal.
+\item \textbf{Outras instalações:} 18 instalações com morada publicada (Tabela no relatório): Paços do Concelho, Centro de Artes, Mercado, Piscina, Pavilhão Multiusos, Edifício Técnico São Marcos, Pavilhão Desportos, Museu, Parque Desportivo, Edifício DOMSU, 2 cemitérios, 2 postos de turismo e os serviços de Porto Covo. 4 Espaços Seniores em Sines com moradas por confirmar.
+\item \textbf{Segurança física:} observação visual limitada a Street View (abril 2026; Porto Covo, 2018); sem validação de câmaras, perímetros ou controlos. A referência a concurso de 2024 é apenas um lead documental.
 \end{itemize}
+\end{column}
+\begin{column}{0.35\linewidth}
+\includegraphics[height=0.38\textheight,keepaspectratio]{35_sv_pacos_concelho.png}
+\par{\scriptsize Largo Ramos da Costa, 21 (Street View, abr. 2026)}
+\end{column}
+\end{columns}
 \end{frame}
 
 \begin{frame}[fragile]{2.2 Pegada Lógica --- DNS e Correio}
+\scriptsize
 \protect\phantomsection\label{pegada-luxf3gica-dns-e-correio}
 {\def\LTcaptype{table} % do not increment counter
 \begin{longtable}[]{@{} >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}} >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}} >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
@@ -128,6 +122,7 @@ ausência de receção de correio \\\\
 \end{frame}
 
 \begin{frame}[fragile]{2.2 Pegada Lógica --- Redes e ASNs}
+\footnotesize
 \protect\phantomsection\label{pegada-luxf3gica-redes-e-asns}
 {\def\LTcaptype{table} % do not increment counter
 \begin{longtable}[]{@{} >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}} >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}} >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}} >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
@@ -172,62 +167,71 @@ PTR
 \end{frame}
 
 \begin{frame}[fragile]{2.2 Leads CVE para laboratório (não confirmados)}
+\scriptsize
 \protect\phantomsection\label{leads-cve-para-laboratuxf3rio-nuxe3o-confirmados}
-Shodan InternetDB (2026-12-06) associa \texttt{213.228.152.4} ao CPE
-Apache HTTP Server 2.4.46 e 206 etiquetas CVE automáticas inferidas por
-versão (incluindo CVE-2021-40438 e CVE-2023-25690)
-\autocite{shodan_internetdb_213_228_152_4}. O bloco é da NOWO;
-atribuição e configuração municipal não confirmadas. Também lista
-Também lista OpenSSL 1.1.1i, Jetty 9.4.52, mod\_wsgi 4.7.1, Python 3.9, Ext JS, JRE
-e as portas 443 e 8443.
+\begin{columns}[T]
+\begin{column}{0.55\linewidth}
+Shodan InternetDB (2026-12-06) associa \texttt{213.228.152.4} ao CPE Apache HTTP Server 2.4.46 e 206 etiquetas CVE automáticas inferidas por versão (incluindo CVE-2021-40438 e CVE-2023-25690) \autocite{shodan_internetdb_213_228_152_4}. O bloco é da NOWO; atribuição e configuração municipal não confirmadas. Também lista OpenSSL 1.1.1i, Jetty 9.4.52, mod\_wsgi 4.7.1, Python 3.9, Ext JS, JRE e as portas 443 e 8443.
 
 \begin{itemize}
 \tightlist
-\item
-  \textbf{CVE-2021-40438:} SSRF em \texttt{mod\_proxy}; versões até
-  2.4.48, dependente da configuração \autocite{cve_2021_40438}.
-\item
-  \textbf{CVE-2023-25690:} request smuggling em configurações
-  específicas de proxy/rewrite; versões até 2.4.55
-  \autocite{cve_2023_25690}.
+\item \textbf{CVE-2021-40438:} SSRF em \texttt{mod\_proxy}; versões até 2.4.48, dependente da configuração \autocite{cve_2021_40438}.
+\item \textbf{CVE-2023-25690:} request smuggling em configurações específicas de proxy/rewrite; versões até 2.4.55 \autocite{cve_2023_25690}.
 \end{itemize}
 
-\textbf{Próxima fase:} reproduzir apenas em VMs Proxmox isoladas, com
-origem fictícia e versões corrigidas de controlo. Nenhum teste ao Sines.
+\textbf{Próxima fase:} reproduzir apenas em VMs Proxmox isoladas, com origem fictícia e versões corrigidas de controlo. Nenhum teste a Sines.
+\end{column}
+\begin{column}{0.42\linewidth}
+\includegraphics[width=\linewidth]{11_internetdb_213.228.152.4.png}
+\par{\scriptsize InternetDB 213.228.152.4 (11/12/2026)}
+\end{column}
+\end{columns}
 \end{frame}
 
+
+% D4 removed for test
+
+
 \begin{frame}[fragile]{2.2 Subdomínios e Transparência de Certificados}
+\scriptsize
 \protect\phantomsection\label{subdomuxednios-e-transparuxeancia-de-certificados}
+\begin{columns}[T]
+\begin{column}{0.55\linewidth}
 \begin{itemize}
 \tightlist
-\item
-  \textbf{\texttt{subfinder}:} 17 subdomínios identificados (ex.:
-  \texttt{www}, \texttt{servicosonline}, \texttt{sig},
-  \texttt{biblioteca}, \texttt{arquivo}, \texttt{centrodeartes},
-  \texttt{informa}, \texttt{nautical}, \texttt{tasquinhas}).
-\item
-  \textbf{\texttt{crt.sh}:} o artefacto guardado tem 16 linhas, 9
-  números de série únicos e 3 nomes (\texttt{*.sines.pt},
-  \texttt{sines.pt}, \texttt{informa.sines.pt}); não são 16 certificados
-  distintos nem um inventário atual.
-\item
-  \textbf{CertSpotter:} uma emissão para
-  \texttt{*.sines.pt}/\texttt{sines.pt} foi devolvida em 2026-12-06,
-  válida até 2027-05-02; CT não prova serviço alojado ou
-  vulnerabilidade.
-\item
-  \textbf{Linha temporal wildcard GlobalSign:} renovações anuais em
-  outubro desde 2020 (~397 dias). Próxima renovação prevista outubro
-  2027; a partir de 15/03/2027 o máximo desce para 100 dias (CA/B
-  Forum), recomenda-se automatização.
-\item
-  \textbf{Tabela de subdomínios (fonte/IP/notas):} ver relatório
-  completo.
-\item
-  \textbf{Serviços remotos:} pesquisas limitadas não produziram
-  resultados para AnyConnect, Citrix ou hashes de favicon; isso não
-  prova inexistência.
+\item \textbf{\texttt{subfinder}:} 17 subdomínios identificados (ex.: \texttt{www}, \texttt{servicosonline}, \texttt{sig}, \texttt{biblioteca}, \texttt{arquivo}, \texttt{centrodeartes}, \texttt{informa}, \texttt{nautical}, \texttt{tasquinhas}).
+\item \textbf{\texttt{crt.sh}:} o artefacto guardado tem 16 linhas, 9 números de série únicos e 3 nomes (\texttt{*.sines.pt}, \texttt{sines.pt}, \texttt{informa.sines.pt}); não são 16 certificados distintos nem um inventário atual.
+\item \textbf{CertSpotter:} uma emissão para \texttt{*.sines.pt}/\texttt{sines.pt} foi devolvida em 2026-12-06, válida até 2027-05-02; CT não prova serviço alojado ou vulnerabilidade.
+\item \textbf{Linha temporal wildcard GlobalSign:} renovações anuais em outubro desde 2020 (~397 dias). Próxima renovação prevista abril 2027 (CertSpotter válido até 2027-05-02); a partir de 15/03/2027 o máximo desce para 100 dias (CA/B Forum), recomenda-se automatização.
+\item \textbf{Tabela de subdomínios (fonte/IP/notas):} ver relatório completo.
+\item \textbf{Serviços remotos:} pesquisas limitadas não produziram resultados para AnyConnect, Citrix ou hashes de favicon; isso não prova inexistência.
 \end{itemize}
+\end{column}
+\begin{column}{0.42\linewidth}
+\includegraphics[height=0.45\textheight,keepaspectratio]{30_crt_sh_sines.png}
+\par{\scriptsize crt.sh \%.sines.pt (11/12/2026)}
+\end{column}
+\end{columns}
+\end{frame}
+
+
+
+\begin{frame}[fragile]{2.2 Lead VPN --- Check Point (213.228.191.205)}
+\protect\phantomsection\label{lead-vpn-check-point}
+\begin{columns}[T]
+\begin{column}{0.48\linewidth}
+\begin{itemize}
+\tightlist
+\item IP NOWO \texttt{AS13156}, porta 443 HTTP 403.
+\item Certificado CN ``FW-CMS VPN Certificate'', O ligado a \texttt{mun-sines.pt}, validade 2026-07-28 a 2027-07-29.
+\item SAN com IP RFC1918 --- fuga de informação; lead não confirmado.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\linewidth}
+\includegraphics[width=\linewidth]{01_shodan_host_213.228.191.205.png}
+\par{\scriptsize Shodan 213.228.191.205 (11/12/2026)}
+\end{column}
+\end{columns}
 \end{frame}
 
 \begin{frame}[fragile]{2.3 Metadados, Ficheiros Expostos e Histórico
@@ -241,7 +245,7 @@ Web}
   \begin{itemize}
   \tightlist
   \item
-    Biografia de conselheiro (nome, mandato, partido, contactos, NIPC).
+    Biografia de conselheiro (nome, mandato 2017/2021, CDU, sem delegações).
   \item
     \emph{Grandes Opções do Plano e Orçamento 2025--2029} (220 páginas).
   \item
@@ -256,12 +260,13 @@ Web}
   fases: até 2008 (HTML estático), 2008-2015 (SharePoint
   \texttt{/\_layouts}, \texttt{/\_vti\_bin}), desde 2016 (CMS com
   \texttt{/assets/} hash, \texttt{/cmsines/}, \texttt{wm-smile},
-  \texttt{wm-citizen}). InternetDB do 195.23.140.168 (nginx, Rails,
-  cm-penafiel.pt) reforça hipótese de plataforma partilhada. Ligação
-  \texttt{wm-} e Wire Maze é indício fraco.
+  \texttt{wm-citizen}). InternetDB de 195.23.140.168 (nginx, Rails,
+  wiremaze.com) e contrato de 2015 (21.465,96 €) dão indício moderado
+  de plataforma Wire Maze partilhada.
 \item
-  \textbf{Fugas de dados:} GitHub devolveu resultados de índice
-  ambíguos; nenhum confirmado como segredo municipal. Pastebin
+  \textbf{Fugas de dados:} GitHub devolveu 325 resultados de código
+  para \texttt{sines.pt} (4 para \texttt{mun-sines.pt}, 3 para
+  \texttt{@mun-sines.pt}), nenhum confirmado como fuga municipal. Pastebin
   inconclusivo e HIBP não consultado; não afirmar ausência de fugas.
 \end{itemize}
 \end{frame}
@@ -299,13 +304,13 @@ Web}
   \begin{itemize}
   \tightlist
   \item
-    \textbf{Álvaro dos Santos Beijinha} (Presidente --- administração,
+    \textbf{Presidente (A.B.)} (administração,
     finanças, \textbf{tecnologia}, desenvolvimento económico).
   \item
-    \textbf{Fernanda Maria da Silva Duarte} (Vereadora --- urbanismo,
+    \textbf{Vereadora (F.D.)} (urbanismo,
     obras, proteção civil, ambiente, educação).
   \item
-    \textbf{Ana Isabel Dias Correia} (Vereadora --- habitação, cultura,
+    \textbf{Vereadora (A.C.)} (habitação, cultura,
     saúde, ação social, RH).
   \end{itemize}
 \item
@@ -317,12 +322,13 @@ Web}
   passiva.
 \item
   \textbf{Biografia ex-vereador (captura 2021):} nome, mandato 2017/2021,
-  CDU, sem delegações; NIPC não incluído. Slide anterior referia
-  "contactos, NIPC" --- corrigido.
+  CDU, sem delegações; NIPC não incluído.
 \end{itemize}
 \end{frame}
 
 \begin{frame}{2.5 Informação de Negócio e Relacionamentos}
+\tiny
+\vspace*{-4mm}
 \protect\phantomsection\label{informauxe7uxe3o-de-neguxf3cio-e-relacionamentos}
 {\def\LTcaptype{table} % do not increment counter
 \begin{longtable}[]{@{} >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}} >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
@@ -349,10 +355,6 @@ Empresa de Cartografia e Sistemas de Informação, E.M., S.A.; não prova
 fornecedores com acesso à infraestrutura \\\\
 Plataforma ANOGOV & anogov.com/cm-sines; sustenta cenário de fraude a
 fornecedores \\\\
-Mapa de Pessoal 2026 & \textbf{claim não verificado}; fonte não obtida
-\\\\
-Fornecedores TI & \textbf{claim não verificado}; documentos 2015/2017
-não provam contratos 2026 nem acesso a sistemas \\\\
 \bottomrule\noalign{}
 \end{longtable}
 }
@@ -361,6 +363,7 @@ não provam contratos 2026 nem acesso a sistemas \\\\
 \section{3. Modelação de Ameaças}\label{modelauxe7uxe3o-de-ameauxe7as}
 
 \begin{frame}[fragile]{3.1 Ativos Críticos e Agentes de Ameaça}
+\scriptsize
 \protect\phantomsection\label{ativos-cruxedticos-e-agentes-de-ameauxe7a}
 \textbf{Ativos críticos identificados:}
 
@@ -372,7 +375,7 @@ não provam contratos 2026 nem acesso a sistemas \\\\
 \item
   Tenant Microsoft 365 (MX EOP) e zona DNS delegada na ClouDNS.
 \item
-  Certificado wildcard GlobalSign (CT), expiração 03/03/2027.
+  Domínio \texttt{sines.pt} (expira 03/03/2027) e certificado wildcard GlobalSign (válido até 2027-05-02).
 \item
   VPN Check Point (213.228.191.205) com SAN RFC1918 e campo O ligado a
   \texttt{mun-sines.pt}.
@@ -405,7 +408,8 @@ não provam contratos 2026 nem acesso a sistemas \\\\
 \end{itemize}
 \end{frame}
 
-\begin{frame}{3.2 Superfície e Vetores de Ataque}
+\begin{frame}[fragile,allowframebreaks]{3.2 Superfície e Vetores de Ataque}
+\scriptsize
 \protect\phantomsection\label{superfuxedcie-e-vetores-de-ataque}
 {\def\LTcaptype{table} % do not increment counter
 \begin{longtable}[]{@{} >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}} >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}} >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
@@ -434,7 +438,7 @@ informação \\\\
 Ransomware via tenant M365 (Baixa/Crítico) & MX EOP, sem DMARC
 observado; VPN exposta & Potencial; sem evidência de acesso \\\\
 Hacktivismo/desfiguração (Baixa/Médio) & Contexto Sines (energia,
-porto, ZIL) & Potencial; verificar com fontes \\\\
+porto, ZIL) & Potencial; sem incidente observado \\\\
 CVE-2021-40438 / 2023-25690 (Lead) & Etiquetas Shodan + CPE Apache
 2.4.46; pré-requisitos mod\_proxy não observados; apenas laboratório &
 Não confirmado em Sines \\\\
@@ -504,8 +508,7 @@ Recomendações}\label{conclusuxe3o-e-recomendauxe7uxf5es}
   autarquia. Distribuição restrita a intervenientes académicos;
   minimização de dados pessoais aplicada.
 \item
-  Claims não verificados (ExifTool, Mapa de Pessoal 2026, ocupação
-  instalações, fornecedores TI) permanecem como limitações documentadas.
+  Claims não verificados (ExifTool e ocupação de instalações) permanecem como limitações documentadas.
 \item
   \textbf{Próximo passo (Componente 2):} transpor um vetor relevante
   para o Laboratório de Ciberespaço (sem testar sistemas reais).
